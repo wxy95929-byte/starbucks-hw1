@@ -1,0 +1,9 @@
+pandas==2.0.3
+numpy==1.26.4
+scikit-learn==1.4.2
+lightgbm==4.5.0
+matplotlib==3.7.5
+seaborn==0.13.2
+shap==0.44.1
+streamlit==1.39.0
+joblib==1.4.2

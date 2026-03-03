@@ -1,0 +1,16 @@
+{
+  "Lasso": {
+    "reg__alpha": 0.001
+  },
+  "Ridge": {
+    "reg__alpha": 10.0
+  },
+  "CART": {
+    "reg__max_depth": 3,
+    "reg__min_samples_leaf": 10
+  },
+  "RandomForest": {
+    "reg__max_depth": 5,
+    "reg__n_estimators": 200
+  }
+}

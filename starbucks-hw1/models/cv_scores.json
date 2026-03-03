@@ -1,0 +1,22 @@
+{
+  "LinearRegression": {
+    "cv_rmse_mean": 1.172067459965882,
+    "cv_rmse_std": 0.0032188199071373474
+  },
+  "Lasso": {
+    "cv_rmse_mean": 1.171678723972916,
+    "cv_rmse_std": 0.0032614196819168544
+  },
+  "Ridge": {
+    "cv_rmse_mean": 1.1718632642682967,
+    "cv_rmse_std": 0.0032322380074216554
+  },
+  "CART": {
+    "cv_rmse_mean": 1.1715591632561422,
+    "cv_rmse_std": 0.0034548563599936305
+  },
+  "RandomForest": {
+    "cv_rmse_mean": 1.1716641783308244,
+    "cv_rmse_std": 0.0032057792633222886
+  }
+}
