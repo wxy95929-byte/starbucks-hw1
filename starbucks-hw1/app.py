@@ -52,19 +52,22 @@ def load_raw():
 @st.cache_resource
 def load_models():
     model_files = {
-        "LinearRegression": "linear_regression.pkl",
-        "Lasso": "lasso.pkl",
-        "Ridge": "ridge.pkl",
-        "CART": "cart.pkl",
-        "RandomForest": "random_forest.pkl",
-        "XGBoost": "xgboost.pkl",
-        "MLP": "mlp_regressor.pkl",
+        "LinearRegression": "linear_regression",
+        "Lasso": "lasso",
+        "Ridge": "ridge",
+        "CART": "cart",
+        "RandomForest": "random_forest",
+        "XGBoost": "xgboost",
+        "MLP": "mlp_regressor",
     }
     models = {}
-    for name, fn in model_files.items():
-        path = os.path.join(MODELS_DIR, fn)
-        if os.path.exists(path):
-            models[name] = joblib.load(path)
+    for name, base_name in model_files.items():
+        pkl_path = os.path.join(MODELS_DIR, "{}.pkl".format(base_name))
+        joblib_path = os.path.join(MODELS_DIR, "{}.joblib".format(base_name))
+        if os.path.exists(pkl_path):
+            models[name] = joblib.load(pkl_path)
+        elif os.path.exists(joblib_path):
+            models[name] = joblib.load(joblib_path)
     return models
 
 
@@ -246,6 +249,20 @@ def train_baseline_models(df):
     mlp_pipe.fit(X_train, y_train)
     trained_models["MLP"] = mlp_pipe
     results.append(evaluate_regression(mlp_pipe, X_test, y_test, "MLP"))
+
+    os.makedirs(MODELS_DIR, exist_ok=True)
+    model_filenames = {
+        "LinearRegression": "linear_regression.joblib",
+        "Lasso": "lasso.joblib",
+        "Ridge": "ridge.joblib",
+        "CART": "cart.joblib",
+        "RandomForest": "random_forest.joblib",
+        "XGBoost": "xgboost.joblib",
+        "MLP": "mlp_regressor.joblib",
+    }
+    for model_name, model_obj in trained_models.items():
+        filename = model_filenames.get(model_name, "{}.joblib".format(model_name.lower()))
+        joblib.dump(model_obj, os.path.join(MODELS_DIR, filename))
 
     return trained_models, pd.DataFrame(results)
 
